@@ -4,16 +4,15 @@ services:
     env: docker
     plan: free
     dockerfilePath: ./Dockerfile
+
     disk:
       name: wp-data
       mountPath: /var/www/html
       sizeGB: 1
+
     envVars:
       - key: WORDPRESS_DB_HOST
-        fromService:
-          type: pserv
-          name: mysql
-          property: host
+        value: mysql:3306
 
       - key: WORDPRESS_DB_NAME
         value: wordpress
@@ -24,15 +23,19 @@ services:
       - key: WORDPRESS_DB_PASSWORD
         value: wordpress
 
-  - type: pserv
+  - type: web
     name: mysql
     env: docker
     plan: free
-    dockerImage: mysql:8
+
+    image:
+      url: mysql:8
+
     disk:
       name: mysql-data
       mountPath: /var/lib/mysql
       sizeGB: 1
+
     envVars:
       - key: MYSQL_DATABASE
         value: wordpress
